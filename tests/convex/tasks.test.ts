@@ -141,7 +141,13 @@ describe("tasks.generateFromTemplate", () => {
 		const fresh = after.find(
 			(task) => task.title === "Fechar espaço" && task.status === "pendente",
 		);
-		expect(fresh?.dueDate).toBe("2026-09-25");
+		expect(fresh).toBeDefined();
+		// Early tasks get clamped to today once their date passes, so pin the
+		// re-derivation on the wedding-month task, which is never clamped.
+		const bigDay = after.find(
+			(task) => task.title === "Aproveitar o grande dia",
+		);
+		expect(bigDay?.dueDate).toBe("2027-09-25");
 	});
 
 	it("fails when the wedding no longer exists", async () => {
