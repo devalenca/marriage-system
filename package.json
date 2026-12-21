@@ -52,7 +52,7 @@
 		"convex-test": "^0.0.53",
 		"cross-env": "^10.1.0",
 		"jose": "^6.2.3",
-		"jsdom": "^29.1.1",
+		"jsdom": "^31.3.0",
 		"npm-run-all2": "^9.1.0",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^5",
