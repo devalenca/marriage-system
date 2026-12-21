@@ -9,7 +9,7 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
 		const url = process.env.NEXT_PUBLIC_CONVEX_URL;
 		if (!url) {
 			throw new Error(
-				"NEXT_PUBLIC_CONVEX_URL is not set. Run `npm run dev` so the local Convex backend writes it to .env.local.",
+				"NEXT_PUBLIC_CONVEX_URL is not set. Run `bun run dev` so the local Convex backend writes it to .env.local.",
 			);
 		}
 		return new ConvexReactClient(url);

@@ -21,14 +21,14 @@ Next.js (App Router) · TypeScript · Convex · Tailwind v4 · shadcn/ui · Biom
 
 ## Rodando localmente
 
-Pré-requisitos: Node.js 20+ e npm.
+Pré-requisitos: Node.js 22+ e Bun 1.4.4.
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-`npm run dev` sobe o Next.js e um backend Convex local anônimo em paralelo — sem precisar de contas ou chaves. Acesse http://localhost:3000.
+`bun run dev` sobe o Next.js e um backend Convex local anônimo em paralelo — sem precisar de contas ou chaves. Acesse http://localhost:3000.
 
 Sem e-mail configurado, os envios viram no-ops e o código de verificação aparece no log do backend — os fluxos continuam testáveis de ponta a ponta.
 
@@ -41,20 +41,20 @@ O Convex não consegue abrir uma conexão SMTP (o runtime dele só fala HTTP), e
 3. No deployment Convex, o mesmo segredo e a URL pública do app:
 
 ```bash
-npx convex env set EMAIL_RELAY_SECRET "o-mesmo-valor-do-app"
-npx convex env set SITE_URL "https://seu-app.vercel.app"
+bunx --no-install convex env set EMAIL_RELAY_SECRET "o-mesmo-valor-do-app"
+bunx --no-install convex env set SITE_URL "https://seu-app.vercel.app"
 ```
 
-Depois entre no app e use **Configurações → Notificações por e-mail → Enviar teste**: ele manda um e-mail para o seu próprio endereço e, se algo estiver errado, mostra a resposta exata do Gmail. Em produção é o mesmo caminho, com `npx convex env set --prod`.
+Depois entre no app e use **Configurações → Notificações por e-mail → Enviar teste**: ele manda um e-mail para o seu próprio endereço e, se algo estiver errado, mostra a resposta exata do Gmail. Em produção é o mesmo caminho, com `bunx --no-install convex env set --prod`.
 
 ## Scripts
 
 | Comando | O que faz |
 |---|---|
-| `npm run dev` | Next.js + Convex local |
-| `npm run lint` / `npm run format` | Biome |
-| `npm run typecheck` / `npm run typecheck:convex` | TypeScript |
-| `npm test` | Vitest |
+| `bun run dev` | Next.js + Convex local |
+| `bun run lint` / `bun run format` | Biome |
+| `bun run typecheck` / `bun run typecheck:convex` | TypeScript |
+| `bun run test` | Vitest (não `bun test`, que é o runner do próprio bun) |
 
 ## Notas
 

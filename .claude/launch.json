@@ -3,14 +3,14 @@
 	"configurations": [
 		{
 			"name": "next",
-			"runtimeExecutable": "npm",
+			"runtimeExecutable": "bun",
 			"runtimeArgs": ["run", "dev:frontend"],
 			"port": 3000,
 			"autoPort": true
 		},
 		{
 			"name": "dev",
-			"runtimeExecutable": "npm",
+			"runtimeExecutable": "bun",
 			"runtimeArgs": ["run", "dev"],
 			"port": 3000,
 			"autoPort": true
