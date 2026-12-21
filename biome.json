@@ -51,7 +51,7 @@
 			"!.convex",
 			"!convex/_generated",
 			"!components/ui",
-			"!package-lock.json"
+			"!bun.lock"
 		]
 	}
 }

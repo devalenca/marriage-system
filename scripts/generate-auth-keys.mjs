@@ -1,8 +1,8 @@
 // Generates the JWT signing keypair Convex Auth needs on a deployment.
 // Usage: node scripts/generate-auth-keys.mjs <outDir>
 //   Writes <outDir>/jwt-private-key.txt and <outDir>/jwks.json, then set them:
-//   npx convex env set -- JWT_PRIVATE_KEY "$(cat <outDir>/jwt-private-key.txt)"
-//   npx convex env set -- JWKS "$(cat <outDir>/jwks.json)"
+//   bunx --no-install convex env set -- JWT_PRIVATE_KEY "$(cat <outDir>/jwt-private-key.txt)"
+//   bunx --no-install convex env set -- JWKS "$(cat <outDir>/jwks.json)"
 // Delete the files afterwards. Run again for the cloud deployment before
 // deploying to Vercel.
 import { mkdirSync, writeFileSync } from "node:fs";

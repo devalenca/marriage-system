@@ -28,13 +28,13 @@ Next.js (App Router) + TypeScript (strict) + Convex (anonymous local backend) + 
 - **Superadmin** = `AUTH_ADMIN_EMAIL` (comma/semicolon list). The first operator's account is seeded from `AUTH_ADMIN_EMAIL` + `AUTH_ADMIN_PASSWORD` the first time the login page loads with zero users. `users.bootstrapStatus`, `users.ensureAdminSeeded` and `access.invitationByToken`/`acceptInvitation` (token-gated) are the deliberately public functions.
 - **Self-service credentials**: "esqueci minha senha" on the login page (8-digit code by e-mail, `convex/passwordReset.ts` wired into `Password({ reset })`) and Ajustes → Minha conta (change own password; change own e-mail with a code sent to the new address — blocked for the superadmin, whose e-mail is pinned by env). Members are invited by e-mail and pick their own password at `/convite`.
 - **Persistent sessions**: cookie and session last up to 365 days (90-day inactivity window), refreshed automatically.
-- **Deployment env vars**: `JWT_PRIVATE_KEY` + `JWKS` (generate with `node scripts/generate-auth-keys.mjs <outDir>`, then `npx convex env set -- NAME "$(cat file)"` — never let a shell eat the JSON quotes), `SITE_URL` (also the base for e-mailed links), `AUTH_ADMIN_EMAIL`, `AUTH_ADMIN_PASSWORD` (8+ chars; seeds the admin account).
+- **Deployment env vars**: `JWT_PRIVATE_KEY` + `JWKS` (generate with `node scripts/generate-auth-keys.mjs <outDir>`, then `bunx --no-install convex env set -- NAME "$(cat file)"` — never let a shell eat the JSON quotes), `SITE_URL` (also the base for e-mailed links), `AUTH_ADMIN_EMAIL`, `AUTH_ADMIN_PASSWORD` (8+ chars; seeds the admin account).
 
 ## E-mail
 
 `convex/lib/email.ts` owns templates and transport choice; whichever credentials the **Convex** deployment carries decides how a message leaves.
 
-- **Relay** (`EMAIL_RELAY_SECRET`) — the current setup: a personal mailbox, which needs no domain and delivers to anyone. SMTP needs a TCP socket and Convex's runtime only speaks HTTP, so `sendEmail` POSTs the message to `${SITE_URL}/api/email` with the secret as a bearer token, and `app/api/email/route.ts` (Node runtime, nodemailer) does the SMTP. **Do not turn this into a `"use node"` Convex action**: the anonymous local backend refuses to deploy Node actions unless Node 18–24 is installed, which breaks `npm run dev` outright on a machine running a newer Node.
+- **Relay** (`EMAIL_RELAY_SECRET`) — the current setup: a personal mailbox, which needs no domain and delivers to anyone. SMTP needs a TCP socket and Convex's runtime only speaks HTTP, so `sendEmail` POSTs the message to `${SITE_URL}/api/email` with the secret as a bearer token, and `app/api/email/route.ts` (Node runtime, nodemailer) does the SMTP. **Do not turn this into a `"use node"` Convex action**: the anonymous local backend refuses to deploy Node actions unless Node 18–24 is installed, which breaks `bun run dev` outright on a machine running a newer Node.
   - On the **web app** (`.env.local` / Vercel): `EMAIL_RELAY_SECRET`, `SMTP_USER`, `SMTP_PASSWORD`, optional `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT` (defaults `smtp.gmail.com`/`465`; 587 switches to STARTTLS). Gmail requires an **app password**, not the account password, and caps a free account at ~500 messages/day.
   - On **Convex**: the same `EMAIL_RELAY_SECRET` plus `SITE_URL` pointing at the app's public URL (which must not sit behind Vercel deployment protection, or the relay call gets an auth wall instead of the route).
 - **Resend** (`RESEND_API_KEY`) — a direct HTTP call, no SDK. Wins over the relay when both are set: it is where this goes once the product has its own domain. Until then its test sender only delivers to the account owner.
@@ -46,14 +46,14 @@ Next.js (App Router) + TypeScript (strict) + Convex (anonymous local backend) + 
 
 ## Constraints
 
-- **Before deploying (e.g. Vercel)**: provision a Convex cloud deployment, set the auth env vars above on it, migrate local data (`npx convex export` / `import`), and configure the Vercel build as `npx convex deploy --cmd 'npm run build'` with `CONVEX_DEPLOY_KEY` so `NEXT_PUBLIC_CONVEX_URL` is injected. File uploads already use Convex storage, which works in production.
+- **Before deploying (e.g. Vercel)**: provision a Convex cloud deployment, set the auth env vars above on it, migrate local data (`bunx --no-install convex export` / `import`), and configure the Vercel build as `bunx --no-install convex deploy --cmd 'bun run build'` with `CONVEX_DEPLOY_KEY` so `NEXT_PUBLIC_CONVEX_URL` is injected. File uploads already use Convex storage, which works in production.
 
 ## Commands
 
-- `npm run dev` — Next.js + local Convex backend in parallel (no accounts/keys needed)
-- `npm run lint` / `npm run format` — Biome
-- `npm run typecheck` / `npm run typecheck:convex` — TypeScript gates
-- `npm test` — Vitest (projects: `tests/convex/**` on edge-runtime, `tests/unit/**` on jsdom)
+- `bun run dev` — Next.js + local Convex backend in parallel (no accounts/keys needed)
+- `bun run lint` / `bun run format` — Biome
+- `bun run typecheck` / `bun run typecheck:convex` — TypeScript gates
+- `bun run test` — Vitest (not `bun test`, which is bun's own runner) (projects: `tests/convex/**` on edge-runtime, `tests/unit/**` on jsdom)
 
 ## Architecture
 
