@@ -1,7 +1,11 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
 
 # marriage-system
@@ -59,3 +63,21 @@ Next.js (App Router) + TypeScript (strict) + Convex (anonymous local backend) + 
 - Dates owned by the domain (due dates, wedding date) are stored as ISO `yyyy-MM-dd` strings interpreted in America/Sao_Paulo; timestamps use `Date.now()` epoch ms.
 - **Theming**: the couple's accent is three raw CSS parts (`--theme-hue/-chroma/-l`) set by `[data-wedding-theme]` in `app/globals.css`; every other token and the ambient wash derive from them. Because custom properties substitute `var()` where they are *declared*, the derived block must match both `:root` and `[data-wedding-theme]` — otherwise a scoped preview keeps the root colour. Light/dark is a separate axis (`next-themes`, `.dark` class).
 - **Text needs a surface, not a darker ink**: the page's floor is a photograph (`body::before`). Contrast against it is a lottery — on /checklist the same six month labels, same colour and size, measured from **1.92:1 to 15.3:1** purely by which part of the picture they landed on (WCAG AA wants 4.5:1). So any surface that carries text over that floor is opaque (`background-color` alpha ≥ 0.85 — cards, the page header, the nav rail, auth panels, banners); translucency is only allowed where an opaque surface already sits above the photo, e.g. a `bg-card/45` tile inside a `Card`. Keep the frosted character in `backdrop-filter`, the border and the shadow — not in letting the grass through.
+
+<!-- BEGIN:convex-agent-rules -->
+
+## This is NOT the Convex you know
+
+<!-- prettier-ignore -->
+This version of Convex may differ from your training data: APIs, conventions and
+recommended components may all have changed. Before writing any Convex code,
+read `node_modules/convex/docs/what-to-use-when.md` first, then the relevant
+guide in `node_modules/convex/docs/`. They match the installed version.
+
+`node_modules/convex/docs/index.md` lists every page.
+
+`npx convex dev` adds this block back if it's removed, so commit it with your
+work.
+
+<!-- To turn this off, run npx convex ai-files disable. -->
+<!-- END:convex-agent-rules -->
