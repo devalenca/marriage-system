@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-// jsdom implements no `window.matchMedia`, and GSAP's ScrollTrigger consults
-// it as soon as the component module registers the plugin. This stub matches
-// nothing, which lands the component in its static (no-JS) branch — the very
-// state the tests below pin.
+// GSAP's ScrollTrigger consults `window.matchMedia` as soon as the component
+// module registers the plugin, and jsdom's own (31.1+) evaluates queries
+// against a 1024×768 screen. This stub matches nothing, which lands the
+// component in its static (no-JS) branch — the very state the tests below pin.
 vi.hoisted(() => {
 	Object.defineProperty(window, "matchMedia", {
 		writable: true,
